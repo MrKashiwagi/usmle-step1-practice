@@ -1,0 +1,3 @@
+# Keep every text file with LF line endings, on every system. docs/bank.js is generated and checked
+# byte for byte (bank_tool.py build --verify), and the batch files keep a fixed four-line layout.
+* text=auto eol=lf

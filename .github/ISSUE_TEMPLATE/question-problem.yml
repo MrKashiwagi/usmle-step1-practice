@@ -1,0 +1,52 @@
+name: Problem with a question
+description: Report a wrong answer, a wrong fact, or a question that's unclear or has two right answers.
+title: "Problem with a question"
+labels: ["question-problem"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping fix the question bank. The "Report a problem" link under each question fills in the first three boxes for you.
+  - type: input
+    id: question
+    attributes:
+      label: Question id
+      description: It looks like b001-blood-01.
+      placeholder: b001-blood-01
+    validations:
+      required: true
+  - type: input
+    id: rev
+    attributes:
+      label: Revision
+      description: The number after "rev" in the report.
+      placeholder: "1"
+  - type: input
+    id: topic
+    attributes:
+      label: Topic
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem is it?
+      options:
+        - The marked answer is wrong
+        - A fact in the question or the explanation is wrong
+        - More than one answer could be right
+        - The question is unclear or leaves out something you need
+        - The question gives its answer away
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's wrong
+      description: Please say exactly what's wrong and why.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: A textbook, review book or article that supports your report, if you have one.
