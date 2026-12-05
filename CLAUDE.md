@@ -135,10 +135,10 @@ It's adapted from a single-file exam page that has start, question, results and 
     - A weak system with no unseen questions handed away its only place.
     - A tab with an older copy could overwrite newer progress.
     - The exam screen showed the topic.
-  - **Not tested yet:** opening `docs/index.html` straight from disk, because the browser pane shows local files only as static snapshots.
+  - **Opened straight from disk** (2026-12-05): the browser pane shows local files only as static snapshots, so headless Edge loaded `docs/index.html` from disk instead. The scripts ran under the Content-Security-Policy, and the start screen showed 147 questions. Taking an exam from disk wasn't tried.
 - **Done:** README, CONTRIBUTING, LICENSE (MIT for code), `bank/LICENSE.md` (CC BY-NC-SA 4.0 for questions), the CI workflow, the issue form and `.gitattributes` (2026-11-26).
   - Every CI step passes locally. The Node step ran in the browser pane instead.
-  - The workflow and the issue form haven't run on GitHub yet, and PyYAML isn't installed to parse them here.
+  - On GitHub (2026-12-05), the workflow's first run passed every step, and the issue form loads.
   - The report link was tested with a sample `REPO`. It opens the issue form with the question id, rev and topic filled in.
 - **Pilot on batch-001** (2026-11-26, 12:50 to 13:28 ET):
   - **Time:** 38 minutes for 3 rounds of checks and fixes. Opus checkers took 4.5 to 15.5 minutes each (1 to 1.5 minutes per question). Sonnet skeptics took under 1.5 minutes each.
@@ -256,16 +256,19 @@ It's adapted from a single-file exam page that has start, question, results and 
      - **Done** (2026-12-05): the owner chose the GitHub account MrKashiwagi, whose name is now in `LICENSE`, and the repository name `usmle-step1-practice`. There's no contact address, so people without GitHub can only use "Copy report".
      - **Done** (2026-12-05): commits in this repository show the name MrKashiwagi and GitHub's private noreply address, set in the repository's own git config. The first commit was changed to match before anything was pushed.
      - The GitHub CLI (`gh`) is installed and signed in as MrKashiwagi. Git's own credential helper would ask for a separate sign-in, so push with `gh auth git-credential` as the helper.
-     - Put the site's address in README.md, where it says "goes here once it's published".
-     - **Done** (2026-12-04): `check.yml` now uses the newest major versions, checkout@v7, setup-python@v7 and setup-node@v7 (they were v4, v5 and v4). The first CI run on GitHub still has to confirm them.
-     - Create the `question-problem` label the issue form uses.
-     - Confirm the first CI run passes, the report link opens the form, and the site works when opened straight from disk.
+     - **Done** (2026-12-04): `check.yml` now uses the newest major versions, checkout@v7, setup-python@v7 and setup-node@v7 (they were v4, v5 and v4).
+     - **Published** (2026-12-05, about 12:30 AM ET): the public repository https://github.com/MrKashiwagi/usmle-step1-practice, with `initial-build` pushed as `main`, the default branch. Pages serves `docs/` from `main` at https://mrkashiwagi.github.io/usmle-step1-practice/, and its first build passed.
+     - **Done** (2026-12-05): the `question-problem` label exists, and README.md gives the site's address.
+     - **Confirmed** (2026-12-05):
+       - The first CI run passed every step: `check --all`, `build --verify`, 61 pytest tests and all 11 `select.js` tests under Node.
+       - On the live site, a study-mode exam started and checked an answer. Its "Report a problem" link opened the issue form with the title, question id, rev and topic filled in. No issue was filed.
+       - The site works opened straight from disk (see "Opened straight from disk" above).
 
 Update this section as work gets done.
 
 ## Rules for working here
 
-- Never create the GitHub repository, push, or turn on GitHub Pages without the owner's explicit go-ahead in that session.
+- The repository is public on GitHub. Never push, open pull requests or change its settings without the owner's explicit go-ahead in that session.
 - Commit only when the owner asks.
 - Keep personal paths, names and email addresses out of committed files.
 - Agents keep narrow tool lists. The writer gets Read, Glob, Grep and Write. The checkers are read-only.

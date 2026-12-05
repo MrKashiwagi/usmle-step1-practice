@@ -2,7 +2,7 @@
 
 Free practice exams for USMLE Step 1 that adapt to you. Each exam is built from a bank of reviewed questions: either a random exam with the official mix of topics, or one weighted toward your weak topics. After each exam, you see how you rank on all 11 topics.
 
-**Take an exam:** the site's address goes here once it's published.
+**Take an exam:** <https://mrkashiwagi.github.io/usmle-step1-practice/>
 
 > These are original practice questions, written and checked by AI. They may contain errors, and they're for education only, not medical advice. This project isn't affiliated with or endorsed by the USMLE program, the NBME or the FSMB.
 
