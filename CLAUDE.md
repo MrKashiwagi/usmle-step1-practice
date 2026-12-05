@@ -52,6 +52,7 @@ plans/                       working files from bank_tool.py plan (not committed
    - Set each agent's model explicitly: opus for the checker, sonnet for the skeptic. The checks are independent only if the models differ.
    - If a plugin or router would override those models, turn it off for these runs. Tier Router leaves these agents alone: it routes only built-in agent types and keeps a model the Agent call names.
    - The blind step reads only the first 3 lines of each question (id, question, options). The Grep tool hides lines over about 500 characters, so a Grep-based blind step fails on long stems.
+   - Keep anything that hints at an answer out of `CLAUDE.md`, including the writer's notes. Every agent gets a copy of `CLAUDE.md` before its blind step, and the copy is the one from when the main session started, so a later edit doesn't remove it. Give each group its notes in a file in `plans/`, to read only after its blind answers.
 5. **Disagreements:** if a blind answer differs from the key, or either agent reports an error, rewrite the question and send it to fresh checker and skeptic agents.
    - Never argue an agent into agreement.
    - Drop a question after two failed rounds, and put its id in `retired.json`.
@@ -59,7 +60,7 @@ plans/                       working files from bank_tool.py plan (not committed
 6. **Gate:** when both checks pass every question, set `status` to `checked` and record the checks.
 7. **Build:** `python tools/bank_tool.py build` writes `docs/bank.js` from checked batches only, and updates the `bank.js?v=` version in `docs/index.html`. It refuses if a checked batch has errors. `build --verify` checks that both are up to date.
 
-Before starting a batch, tell the owner roughly how long it will take. Based on the pilot, a new batch of 40 takes about 45 to 60 minutes and 0.9 to 1.3 million tokens: the writer about 0.1 million, the first round of checks about 0.6 million, and re-checks of rewritten questions 0.2 to 0.35 million, plus the main session's own work. Opus checkers use about three quarters of the agent tokens.
+Before starting a batch, tell the owner roughly how long it will take. Based on batches 2 and 3, a new batch of 40 takes about 2 hours of agent running time and 1.9 to 2.3 million agent tokens: the writer about 0.3 million, the first round of checks about 1.0 to 1.1 million, and re-checks of rewritten questions 0.6 to 0.9 million, plus the main session's own work. Opus checkers use about three quarters of the agent tokens. On the Pro plan that's 25 to 30% of the weekly limit, spread over 2 to 3 five-hour windows, so a batch takes a day or more of wall time.
 
 ## The app (`docs/`)
 
@@ -111,8 +112,12 @@ It's adapted from a single-file exam page that has start, question, results and 
 
 ## Status
 
-- **Done:** the repo is set up; the facts, the checklist and the agents; the pilot. batch-001 is `checked`, with 39 questions.
-- **Done:** `tools/bank_tool.py` and 61 Python unit tests. All pass. They cover the weighting and allocation, including the hand-checked weak-topic example, and the planning, the checks, `build`, `format` and the `select.js` fixture. `docs/bank.js` is built from batch-001.
+- **The bank ends at batch 4** (the owner's decision, 2026-12-04): no batches after batch 4, so the bank stays at 147 questions. The plans and estimates for batches 5 to 10 further down are history.
+  - Every exam still builds in full. A random exam of 40 needs at most 5 questions from one system, and a weak-topic exam of 40 at most 6 of GI's 8 (checked with `counts` on 2026-12-04).
+  - Repeats come sooner. Back-to-back random exams of 40 repeat 1 question on the third exam (GI has only 8), 14 on the fourth and 38 on the fifth. Exams of 20 start repeating on the fifth. Weak-topic exams repeat sooner in the systems they focus on, after first moving those places to other weak systems with unseen questions.
+  - Once every question has been answered, the results page's all-exams bars stop changing, because they count first attempts only. The weak-topic rule keeps moving, because it uses each system's last 15 answers, repeats included.
+- **Done:** the repo is set up; the facts, the checklist and the agents; the pilot. batch-001 is `checked`, with 38 questions, batch-002 with 38 (2026-11-27), batch-003 with 33 (2026-11-28) and batch-004 with 38 (2026-12-04).
+- **Done:** `tools/bank_tool.py` and 61 Python unit tests. All pass. They cover the weighting and allocation, including the hand-checked weak-topic example, and the planning, the checks, `build`, `format` and the `select.js` fixture. `docs/bank.js` is built from batches 1 to 4 (147 questions).
 - **Done:** the app in `docs/` (2026-11-26).
   - `select.js` passes 11 tests, including 256 cases where it must give the same counts as `bank_tool.py`. Node isn't installed on the owner's machine, so they ran in the browser pane.
   - **Tested in the browser pane** (Chrome, over http):
@@ -149,13 +154,110 @@ It's adapted from a single-file exam page that has start, question, results and 
     - Now the blind step reads only the first 3 lines of each question, and `concept` is on the answer line. The passes from rounds 1 and 2 are recorded with a note that the concept was visible. Round 3 was fully blind.
   - **Projection for batches 2 to 10:** about 8 to 12 million tokens and 7 to 9 hours, over several sittings. That's about double the earlier estimate, mainly because the Opus checkers use 11,000 to 13,000 tokens per question.
 - **Next:**
-  1. **Owner's go-ahead** on the measured cost before batches 2 to 10.
-  2. Add the official system descriptions to `tools/usmle-facts.md`. The checkers questioned which system fits acetaminophen poisoning (multi or gi), SLE (multi or msk) and an eye case that hinges on renal acid-base (neuro or resp).
-  3. Batches 2 to 10.
-  4. **Publish**, only with the owner's explicit go-ahead in that session:
-     - Ask the owner for the copyright name, which replaces "The USMLE Step 1 Practice Exams contributors" in `LICENSE`, and for any contact address for reports from people without GitHub.
+  1. **Owner's go-ahead** on the measured cost before batches 2 to 10: given on 2026-11-26, to start only after the 5-hour usage limit resets (6:00 PM ET that day). Check the usage limits before each batch, and pause and tell the owner if they're running low.
+     - **Batch 2 is checked** (2026-11-27), with 38 questions. b002-cardio-01 and b002-resp-04 failed two rounds, so they were dropped and retired. `docs/bank.js` now holds 77 questions, and `check --all`, `build --verify` and the 61 unit tests pass.
+       - **Times (ET):**
+         - usmle-writer on Opus wrote it 6:03 to 6:53 PM on 2026-11-26 (306,000 tokens, 26 tool uses).
+         - Round 1 ran 11:02 to 11:16 PM.
+         - Rounds 2 and 3 ran 10:21 to 10:36 AM on 2026-11-27, after waiting for the 5-hour limit to reset.
+       - **Tokens:** 1.64 million for the checks over 23 runs.
+         - By model: Opus 1.24 million (76%), Sonnet 0.40 million.
+         - By round: round 1 (40 questions) 1.03 million, round 2 (19) 0.55 million, round 3 (4, checker only) 0.06 million.
+         - Per question: about 20,000 for Opus and 7,000 for Sonnet, up from 11,000 to 13,000 and 4,000 to 5,000 in the pilot.
+         - With the writer, the batch used about 1.94 million agent tokens.
+         - Opus checkers took 7 to 14 minutes each, and Sonnet skeptics under 70 seconds.
+       - **Results:** no wrong answer keys, and every blind answer matched its key. 19 questions were rewritten after round 1. They stay rev 1, because no pass had been recorded on them.
+       - **Errors found:**
+         - Round 1 found errors in 15 questions, all by Opus. Sonnet found 3 of the same 15.
+         - Round 2 found errors in 2, both by Opus, and those 2 were dropped. Round 3 found none.
+         - The kinds: cues that give the answer away (5), overstated facts (5), false, mismatched or missing reasons for wrong options (4), imprecise terms (3), a sentence that's false on its own (1), an ambiguous sentence (1) and a missing normal range (1).
+         - 4 more questions were changed for points a reviewer wasn't sure of, and resp-03 for wording both suggested.
+         - All are in the checklist now.
+       - **Process flaws found:**
+         - Every agent gets a copy of `CLAUDE.md` before its blind step, and it's the copy from when the main session started. Batch 2's writer's notes were in it, and they named or hinted at the answers of neuro-01, gi-03, multi-01, social-03, resp-01, resp-03 and msk-04.
+           - Those passes are recorded with that note.
+           - A clean re-check of those 7 needs a fresh session, whose agents get the current `CLAUDE.md`.
+           - The rule under "Making a batch" now keeps such notes out of `CLAUDE.md`.
+         - A safety filter cut off a reply from both Opus checkers on the same group of questions. Both runs finished on Opus 5.
+           - The first wrote its blind answers only after the answer lines, so a fresh checker re-checked that group in round 3, and it passed.
+           - Opus 5 is still a different model from the Sonnet skeptic.
+     - **Usage measured on the Pro plan:**
+       - From 6:02 to 6:53 PM, the writer plus this long main session used 41% of a 5-hour window and 5% of the weekly limit.
+       - Resuming a main session of about 760,000 tokens after a break cost about 14% of a window, because each step re-reads the whole conversation.
+       - So run batches in fresh sessions. Expect each batch to need more than one 5-hour window and about 20 to 25% of the weekly limit, which puts batches 2 to 10 at 2 to 3 weeks.
+       - Round 1 of batch 2 took the 5-hour window from 0% to 81% and the weekly limit from 22% to 33%. So a round of 40 questions uses most of a window, and a batch needs 2 to 3 windows.
+       - Rounds 2 and 3 took a fresh window from 5% to 60% and the weekly limit from 34% to 41%.
+       - Batch 2 as a whole took the weekly limit from about 16% to 41%. So the 8 batches left need at least 2 weekly limits, about 2 to 3 weeks.
+     - **Batch 3 is checked** (2026-11-28), with 33 questions. 7 failed two rounds, so they were dropped and retired: b003-cardio-04, b003-gi-01, b003-msk-04, b003-multi-03, b003-multi-04, b003-repro-03 and b003-resp-02. `docs/bank.js` now holds 110 questions, and `check --all`, `build --verify` and the 61 unit tests pass.
+       - **Times (ET):**
+         - usmle-writer on Opus 5.5 wrote it 3:20 to 4:20 PM on 2026-11-27 (319,000 tokens, 24 tool uses).
+         - Round 1 ran in two parts, with a wait for the 5-hour limit to reset between them: groups 1 and 2 from 4:23 to 4:36 PM, and groups 3 to 7 from 10:08 to 10:22 PM.
+         - Round 2 ran 10:12 to 10:27 AM on 2026-11-28, and round 3 about 10:40 to 10:47 AM.
+       - **Tokens:** 1.98 million for the checks over 26 runs.
+         - By model: Opus 1.46 million (74%), Sonnet 0.52 million.
+         - By round: round 1 (40 questions) 1.12 million, round 2 (26) 0.74 million, round 3 (2) 0.12 million.
+         - Per question in round 1: about 21,000 for Opus and 7,000 for Sonnet, about the same as batch 2.
+         - With the writer, the batch used about 2.30 million agent tokens.
+         - Opus checkers took 6 to 15 minutes each, and Sonnet skeptics under 75 seconds.
+       - **Results:** no wrong answer keys, and every blind answer matched its key in all 3 rounds. Every run said it answered blind before seeing any answer line, and named its model (Opus 5.5 or Sonnet 5.5).
+         - 14 questions passed round 1 unchanged.
+         - 26 were rewritten after round 1: 22 for reported errors and 4 for points a reviewer wasn't sure of. They stay rev 1, because no pass had been recorded on them.
+         - In round 2, 17 passed, 7 failed for the second time and were dropped, and resp-01 and repro-04 failed for the first time. Those 2 were fixed and passed round 3.
+       - **Errors found:**
+         - Round 1 found errors in 22 questions: Opus in 20 and Sonnet in 4, with 2 in common. Sonnet alone caught 2.
+         - Round 2 found errors in 9 of the 26: Opus in 6 and Sonnet in 3, with none in common. Round 3 found none.
+         - The kinds in round 1: cues that give the answer away (10), false, mismatched or missing reasons for wrong options (10), overstated facts (5), imprecise facts (2), numbers and timelines (2), and a key that disagreed with its explanation (1).
+         - 4 of round 2's failures came from the rewrites themselves: a reason that relied on facts the stem didn't give, a reworded cue that still pointed to one option, a fix that added one look-alike option without balancing the set, and a cue removed from the stem but left in the explanation. The rest were in text that round 1 had passed. So re-read the whole question after every fix.
+         - All are in the checklist now.
+       - **Process:**
+         - The writer's notes went into one file per review group in `plans/`, read only after the blind answers, and nothing about batch 3 was in `CLAUDE.md`. So all of batch 3's passes are fully blind.
+         - A safety filter cut off one reply from a round-2 Opus checker after its blind step. It finished from what it had already read, so its pass stands.
+         - The optional blind re-check of the 7 batch-2 questions wasn't run. The owner didn't ask for it.
+       - **Usage on the Pro plan:**
+         - The writer, with a light main session, took a fresh 5-hour window from 0% to 44% and the weekly limit from 42% to 48%.
+         - Round 1 cost about 2 to 2.6% of a window per question: 12 questions took it from 44% to 75%, and 28 took a fresh window from 0% to 58%.
+         - Round 2 (26 questions) took a fresh window from 0% to 57%, and round 3 with the wrap-up took it to 68%.
+         - Batch 3 took the weekly limit from 42% to 70%, about 28%. It used 3 windows over about 19.5 hours, mostly waiting for resets and the owner's go. This main session reached about 420,000 tokens.
+         - With 33 to 38 questions kept per batch, the 290 still to go need about 8 more batches, at about 25 to 30% of the weekly limit each.
+     - **Batch 4 is checked** (2026-12-04), with 38 questions. b004-blood-02 and b004-resp-02 failed two rounds, so they were dropped and retired. `docs/bank.js` now holds 147 questions, and `check --all`, `build --verify` and the 61 unit tests pass.
+       - **The 9 moved questions** in `plans/system-review.md` got new ids and a new `d` on 2026-11-28, and their old ids were retired. 7 passed both checks in round 1, and b002-repro-06 passed round 2 after a rewrite. b001-multi-05 failed two rounds, so it was dropped and retired: its round-2 error came from its round-1 fix.
+       - **b003-repro-05** is now rev 2. A sentence in its explanation hinted at a batch-4 question's answer, so it was changed. It passed both checks on rev 2 during batch 4's round 2, so batch 3 still has 33 checked questions.
+       - **Times (ET):**
+         - usmle-writer on Opus 5.5 wrote it 10:41 PM on 2026-11-28 to 12:12 AM on 2026-11-29 (366,000 tokens, 26 tool uses). A safety filter stopped one reply that held drug-toxicity drafts, so it replaced them, and the batch has only 1 Pharmacology question.
+         - Round 1 ran in three waves: 12:52 to 1:06 AM on 2026-11-29 (the 9 moved questions and group 1), 8:00 to 8:14 PM on 2026-12-03 (groups 2 and 3) and 5:24 to 5:40 PM on 2026-12-04 (groups 4 to 7). Between them it waited for the weekly limit, which reached 95% and reset on 2026-12-03.
+         - Round 2 started at 1:15 AM on 2026-11-29, but its Opus checker stalled without a verdict and was re-run at 8:00 PM on 2026-12-03. The rest ran 10:23 to 10:40 PM and 10:46 to 10:58 PM on 2026-12-04, and the second part included the only round 3.
+       - **Tokens:** 2.81 million for the checks over 30 runs, plus the writer's 0.37 million: 3.18 million in all. The stalled checker isn't counted. That's more than batches 2 and 3 (1.9 and 2.3 million), because the 9 moved questions were checked too and Opus used more per question.
+         - By model: Opus 2.16 million (77%), Sonnet 0.66 million.
+         - Per question: Opus about 25,000 to 29,000 in round 1 and 22,000 in round 2; Sonnet about 9,000 and 6,000.
+         - In round 2, Opus checkers took 10 to 16 minutes each, and Sonnet skeptics under a minute.
+       - **Results:** no wrong answer keys, and every blind answer matched its key in every round. Every run said it answered blind before seeing any answer line.
+         - Round 1 passed 7 of the 40 new questions unchanged. 29 were rewritten for errors and 4 for points a reviewer wasn't sure of. 2 of the 9 moved questions were rewritten for errors.
+         - Round 2 passed all but 4 of its 36 questions. 3 of those had failed round 1 too and were dropped. The fourth, whose round 1 found no error, was fixed and passed round 3.
+       - **Errors found:**
+         - The kinds in round 1: cues that give the answer away (a stem word repeated in the key, the key as the only option of its kind or the only one tied to a stem finding, the key most like the others, a lead-in that fits only some options, every wrong option a number printed in the stem), overstated facts, false, missing or unsupported reasons for wrong options, hints at other questions' answers in explanations, numbers and timelines, and imprecise terms or definitions.
+         - Round 2's 4 errors: 2 came from round-1 fixes themselves, and 2 were in sentences that round 1 had passed. So re-read the whole question, and check it against the bank, after every fix.
+         - All are in the checklist now, in general terms.
+       - **Process:**
+         - The writer's notes went into one file per review group in `plans/`, read only after the blind answers, and nothing about batch 4 was in `CLAUDE.md`. So all of batch 4's passes are fully blind.
+         - A safety filter cut off one round-1 Opus checker's reply after its blind step. It finished from what it had read, so its pass stands.
+         - One round-2 Opus checker reported running on Opus 5, not Opus 5.5. That's still a different model from the Sonnet skeptic, and its records say so.
+         - The checks ran in three main sessions. The second grew to about 270,000 tokens, which made each step costly, so the owner chose a fresh session for the rest.
+       - **Usage on the Pro plan:**
+         - The writer took a 5-hour window from 35% to 100% and the weekly limit from 77% to 86%.
+         - Round 1's first wave (15 questions) took a fresh window from 0% to 41% and the weekly limit to 91%. By 2026-12-01 the weekly limit was at 95%, so the rest waited for its reset.
+         - The second wave took a window from 7% to 63% and the weekly limit from 1% to 9%. The third (22 questions) took a fresh window from 0% to 59% and the weekly limit from 10% to 18%.
+         - Round 2's last two parts (31 questions) took a fresh window from 5% to 73% and the weekly limit from 24% to 33%.
+         - So batch 4 took the weekly limit from 77% to 95% in its first week, and from 0% to 33% in the next.
+     - **No batch 5.** On 2026-12-04 the owner chose to end the bank at batch 4 and move on to publishing (see the top of this section).
+  2. **Done** (2026-11-28): `tools/usmle-facts.md` now says what each system covers, under "What each system covers", in the project's own words from the USMLE Content Outline (2026), with rules for borderline topics. `check --all`, `build --verify` and the 61 unit tests pass.
+     - By those rules, 9 questions whose system the checkers had questioned belonged in another one, and they were moved during batch 4 (see item 1). The rest of the bank wasn't compared. The list is in `plans/system-review.md` (not committed). Don't give that file to checker agents.
+  3. **Not doing** (decided 2026-12-04): batches 5 to 10. The bank stays at 147 questions from batches 1 to 4.
+  4. **Publish**, only with the owner's explicit go-ahead in that session. The owner gave it on 2026-12-04 for: committing, creating the public repository, pushing it as `main`, turning on Pages from `docs/`, creating the label and pushing the README address.
+     - **Done** (2026-12-05): the owner chose the GitHub account MrKashiwagi, whose name is now in `LICENSE`, and the repository name `usmle-step1-practice`. There's no contact address, so people without GitHub can only use "Copy report".
+     - **Done** (2026-12-05): commits in this repository show the name MrKashiwagi and GitHub's private noreply address, set in the repository's own git config. The first commit was changed to match before anything was pushed.
+     - The GitHub CLI (`gh`) is installed and signed in as MrKashiwagi. Git's own credential helper would ask for a separate sign-in, so push with `gh auth git-credential` as the helper.
      - Put the site's address in README.md, where it says "goes here once it's published".
-     - Check that the action versions in `check.yml` are current (checkout@v4, setup-python@v5, setup-node@v4).
+     - **Done** (2026-12-04): `check.yml` now uses the newest major versions, checkout@v7, setup-python@v7 and setup-node@v7 (they were v4, v5 and v4). The first CI run on GitHub still has to confirm them.
      - Create the `question-problem` label the issue form uses.
      - Confirm the first CI run passes, the report link opens the form, and the site works when opened straight from disk.
 

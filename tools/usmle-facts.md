@@ -15,7 +15,7 @@ These facts come from USMLE's official pages. They were checked on 2026-11-24. U
 ## How this project uses them
 
 - Practice exams have 20 or 40 questions, at the real pace of 90 seconds per question (30 or 60 minutes).
-- The bank aims for 400 questions at launch. They're spread by the system weights below, with at least 20 per system.
+- The bank was planned for 400 questions, spread by the system weights below with at least 20 per system, and `bank_tool.py plan` still aims for that. It ended at batch 4, with 147 questions.
 
 ## Systems
 
@@ -36,6 +36,44 @@ There's no General Principles system anymore, because USMLE spread that content 
 | multi | 9 | Multisystem Processes & Disorders | 8-12% | 10% |
 | biostat | 10 | Biostatistics & Epidemiology/Population Health | 4-6% | 5% |
 | social | 11 | Social Sciences: Communication and Interpersonal Skills | 6-9% | 7.5% |
+
+## What each system covers
+
+Source: the USMLE Content Outline (2026), https://www.usmle.org/sites/default/files/2022-01/USMLE_Content_Outline_0.pdf, checked on 2026-11-28 along with the content page above. The summaries are in this project's own words.
+
+- The outline serves all the Step exams, and each stresses different parts of it. Its examples are only examples, so a question can use a disease it doesn't name.
+- It has 18 areas. The content page doesn't say how they combine into the 11 systems, so the grouping here follows their names.
+- The organ areas mostly list diseases. The content page says the organ systems also include the foundational science and drug mechanisms behind those diseases, and that normal processes are usually tested through a disease.
+- Most organ areas list infections, immune or inflammatory disorders, tumors, injuries, birth defects and drug side effects for their own organs.
+
+Systems:
+
+- **Human Development** (`hdev`): normal findings and care of the well patient, from infancy through older age. It covers normal body changes, developmental stages, guidance for patients and families, nutrition, exercise, prevention, vaccines, coping and adherence. It has no lists of disorders.
+- **Blood & Lymphoreticular/Immune Systems** (`blood`): immune deficiencies, HIV/AIDS, hypersensitivity (allergic) reactions, transplant rejection and drugs that act on the immune system. Also anemias and other abnormal blood counts, bleeding and clotting disorders, blood and lymph cancers, transfusion reactions, blood and lymph node infections, and the spleen.
+- **Behavioral Health & Nervous Systems/Special Senses** (`neuro`): psychiatric disorders (including those that start in childhood), stress and grief reactions, sexual disorders and gender dysphoria, and substance use. Also the brain, spinal cord and nerves (including stroke, dementia, headache, seizures and sleep), the eye and the ear.
+- **Musculoskeletal, Skin & Subcutaneous Tissue** (`msk`): skin, hair, nail, gland and mouth-lining problems, burns and pressure sores. Also bone, joint, muscle and soft tissue disease, including degenerative and metabolic disorders.
+- **Cardiovascular System** (`cardio`): rhythm problems, heart failure, coronary disease, the heart muscle, pericardium and valves, high and low blood pressure, lipid disorders, and diseases of arteries and veins.
+- **Respiratory & Renal/Urinary Systems** (`resp`): the nose, throat, airways, lungs and pleura, including obstructive and restrictive disease, respiratory failure, lung blood vessels and gas exchange. Also the kidneys and urinary tract, including glomerular and tubular disease, kidney failure, stones, kidney blood vessels, blockage and incontinence.
+- **Gastrointestinal System** (`gi`): the mouth, salivary glands and esophagus; the stomach and bowel, including malabsorption; the liver (including viral hepatitis), gallbladder and bile ducts; the pancreas and peritoneum; hernias and surgical complications.
+- **Reproductive & Endocrine Systems** (`repro`): prenatal care, pregnancy complications, childbirth, the weeks after delivery and newborns up to 4 weeks old. Also female, male and transgender reproductive health and the breast, including fertility, menstruation, menopause and sexual dysfunction, and the endocrine glands, including diabetes.
+- **Multisystem Processes & Disorders** (`multi`): body-wide infections and immune or inflammatory diseases (including vasculitis); paraneoplastic and inherited cancer syndromes; symptoms with no diagnosis yet; nutrition; poisoning, chemical and environmental harm, and venomous bites and stings; fluid, electrolyte and acid-base disorders; abuse and multiple trauma; shock and sepsis; and genetic, metabolic and developmental disorders.
+- **Biostatistics & Epidemiology/Population Health** (`biostat`): measures of disease and health, outbreaks and prevention, study design, measures of risk, statistics, screening and diagnostic tests, bias, applying evidence to patients, and research ethics.
+- **Social Sciences: Communication and Interpersonal Skills** (`social`): the outline's area covers talking with patients and families (including through interpreters), medical ethics and law (such as consent, end-of-life care and reporting abuse), patient safety, quality improvement, health systems, and health policy and economics. Step 1's row is named for communication and interpersonal skills, and the content page doesn't say which of the other parts Step 1 tests.
+
+### Borderline topics
+
+These follow where the outline lists things. Use them to pick a question's `d`.
+
+- **Listed twice:** when two areas name the same topic, go by what the question hinges on.
+- **Drug side effects:** most are listed with the organ system they harm. Drug-caused electrolyte and acid-base disorders are under Multisystem.
+- **Poisoning:** its general principles, and chemical and environmental exposures, are under Multisystem.
+- **Nutrition:** vitamin and mineral deficiencies and toxicities are under Multisystem, even when the signs are mainly in one organ. Malabsorption as a bowel disorder is under Gastrointestinal.
+- **Immune disease:** Multisystem names many body-wide autoimmune diseases, including vasculitis. Some autoimmune diseases are named under the organ they mainly affect instead, and so is an organ's own form of a body-wide one. Immune deficiencies, general hypersensitivity reactions and transplant rejection are under Blood & Lymphoreticular/Immune.
+- **Genetic and metabolic disease:** Multisystem names inborn errors of metabolism, storage diseases and several other inherited disorders, including some that mainly show up in one organ. A disorder that only an organ area names goes with that system.
+- **Infections:** many infections that spread through the body, plus sepsis and shock, are under Multisystem. An infection of one organ goes with that organ's system.
+- **Birth defects and newborns:** a birth defect of one organ goes with that organ's system. For a syndrome that affects several organs, go where the outline names it; several are under Multisystem. The newborn period, including its disorders, is listed with pregnancy, so it falls under Reproductive & Endocrine, not Human Development.
+- **Age:** a change that comes with age but is named among an organ area's disorders goes with that system, not Human Development.
+- **Not settled:** the outline gives no rule for a disease in one system whose signs show up in another. The content page only says foundational science is spread across the systems by disease process or diagnosis.
 
 ## Disciplines and physician tasks
 

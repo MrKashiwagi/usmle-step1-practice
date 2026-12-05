@@ -14,6 +14,8 @@ Free practice exams for USMLE Step 1 that adapt to you. Each exam is built from 
 2. **See where you stand.** After each exam, the 11 topics are ranked from weakest to strongest, with your score on this exam and over all your exams.
 3. **Keep going.** Start a new random exam, or one on your weak topics. Before you start, you see how many questions each topic will get.
 
+The bank has 147 questions, so by about your third exam of 40, or your fifth of 20, some questions will be repeats, the ones you missed first.
+
 How exams are built:
 
 - A topic's score for the weak-topic rule uses its last 15 answers, plus 3 pretend answers at 70%, so one miss doesn't make a topic look very weak.
@@ -60,7 +62,7 @@ python -m http.server 8765
 
 ## Contributing
 
-To report or fix a question, add questions or change the code, see [CONTRIBUTING.md](CONTRIBUTING.md).
+To report or fix a question, or to change the code, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

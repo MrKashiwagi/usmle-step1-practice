@@ -416,7 +416,7 @@
   }
   function planNotes(p, wanted) {
     var out = [];
-    if (p.size < wanted) out.push("The bank has " + QS.length + " questions so far, so this exam has " + p.size + ".");
+    if (p.size < wanted) out.push("The bank has " + QS.length + " questions, so this exam has " + p.size + ".");
     var from = {};
     p.moved.forEach(function (m) {
       from[m.from] = from[m.from] || {};
@@ -469,9 +469,9 @@
     var lengths = SIZES.map(function (n) {
       var ok = n <= QS.length;
       return choice("size", String(n), ui.size === n, n + " questions",
-        ok ? (n * SECONDS_PER_QUESTION / 60) + " minutes when timed." : "The bank has " + QS.length + " questions so far.", !ok);
+        ok ? (n * SECONDS_PER_QUESTION / 60) + " minutes when timed." : "The bank has " + QS.length + " questions.", !ok);
     }).join("");
-    if (sizes()[0] < SIZES[0]) lengths = choice("size", String(QS.length), true, QS.length + " questions", "Every question in the bank so far.");
+    if (sizes()[0] < SIZES[0]) lengths = choice("size", String(QS.length), true, QS.length + " questions", "Every question in the bank.");
     var modes = Object.keys(MODES).map(function (k) { return choice("mode", k, ui.mode === k, MODES[k].name, MODES[k].note); }).join("");
     return '<fieldset class="choices"><legend>What kind of exam?</legend>' + types + "</fieldset>" +
       '<fieldset class="choices"><legend>How long?</legend>' + lengths + "</fieldset>" +
