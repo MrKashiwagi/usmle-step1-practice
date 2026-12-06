@@ -9,6 +9,7 @@ This is a free, public web app for practicing USMLE Step 1 questions. It builds 
 ```
 docs/                        the app; GitHub Pages serves this folder
   index.html  app.css  app.js
+  cells.svg                  the microscope slide on the start and results pages
   select.js                  how an exam is built (also loaded by the tests)
   bank.js                    generated from the checked batches; never edit by hand
 bank/batches/batch-NNN.json  the source of truth, about 40 questions per file
@@ -66,6 +67,11 @@ Before starting a batch, tell the owner roughly how long it will take. Based on 
 
 It's adapted from a single-file exam page that has start, question, results and review views, a timer, study and timed modes, flagging and keyboard shortcuts.
 
+- **The look** (2026-12-06): a microscope slide of thyroid follicles.
+  - Light mode uses the colors of an H&E stain and dark mode those of fluorescence microscopy. `cells.svg` follows the device's light or dark setting by itself. The other colors are variables at the top of `app.css`.
+  - Opening animations play once per page, through the `enter` class that `render()` sets.
+  - The Content-Security-Policy blocks `style="..."` in the HTML, so bar widths are set from `data-w` in `render()`.
+  - When `app.css` or `app.js` changes, raise its `?v=` in `index.html`, so nobody gets new code with an old stylesheet.
 - **Loading and privacy:**
   - The bank loads from `bank.js`, cache-busted with `?v=<hash>`, so it works on GitHub Pages and when opened from disk.
   - There are no third-party requests and no tracking, and a Content-Security-Policy in `index.html` enforces that.
@@ -112,7 +118,7 @@ It's adapted from a single-file exam page that has start, question, results and 
 
 ## Status
 
-- **The bank ends at batch 4** (the owner's decision, 2026-12-04): no batches after batch 4, so the bank stays at 147 questions. The plans and estimates for batches 5 to 10 further down are history.
+- **Batches are back on** (the owner's decision, 2026-12-06). On 2026-12-04 the owner had ended the bank at batch 4. Batch 5 (40 questions) was planned and its writer started on 2026-12-06. Until it's checked and built, the site has 147 questions:
   - Every exam still builds in full. A random exam of 40 needs at most 5 questions from one system, and a weak-topic exam of 40 at most 6 of GI's 8 (checked with `counts` on 2026-12-04).
   - Repeats come sooner. Back-to-back random exams of 40 repeat 1 question on the third exam (GI has only 8), 14 on the fourth and 38 on the fifth. Exams of 20 start repeating on the fifth. Weak-topic exams repeat sooner in the systems they focus on, after first moving those places to other weak systems with unseen questions.
   - Once every question has been answered, the results page's all-exams bars stop changing, because they count first attempts only. The weak-topic rule keeps moving, because it uses each system's last 15 answers, repeats included.
@@ -136,6 +142,8 @@ It's adapted from a single-file exam page that has start, question, results and 
     - A tab with an older copy could overwrite newer progress.
     - The exam screen showed the topic.
   - **Opened straight from disk** (2026-12-05): the browser pane shows local files only as static snapshots, so headless Edge loaded `docs/index.html` from disk instead. The scripts ran under the Content-Security-Policy, and the start screen showed 147 questions. Taking an exam from disk wasn't tried.
+- **Done:** the new look (2026-12-06), tested in the browser pane in light and dark, at desktop and phone sizes: the start page, study and timed exams, the question sheet, the results, the weak-topic preview and the review. The 61 Python tests and the 11 `select.js` tests pass, and the start page works opened from disk. The owner gave the go-ahead to publish it the same day.
+- **Not doing** (the owner's decision, 2026-12-06): an email sign-up wall. It was planned, and nothing was built.
 - **Done:** README, CONTRIBUTING, LICENSE (MIT for code), `bank/LICENSE.md` (CC BY-NC-SA 4.0 for questions), the CI workflow, the issue form and `.gitattributes` (2026-11-26).
   - Every CI step passes locally. The Node step ran in the browser pane instead.
   - On GitHub (2026-12-05), the workflow's first run passed every step, and the issue form loads.
@@ -248,10 +256,10 @@ It's adapted from a single-file exam page that has start, question, results and 
          - The second wave took a window from 7% to 63% and the weekly limit from 1% to 9%. The third (22 questions) took a fresh window from 0% to 59% and the weekly limit from 10% to 18%.
          - Round 2's last two parts (31 questions) took a fresh window from 5% to 73% and the weekly limit from 24% to 33%.
          - So batch 4 took the weekly limit from 77% to 95% in its first week, and from 0% to 33% in the next.
-     - **No batch 5.** On 2026-12-04 the owner chose to end the bank at batch 4 and move on to publishing (see the top of this section).
+     - On 2026-12-04 the owner chose to stop at batch 4 and publish, then restarted the batches on 2026-12-06 (see the top of this section).
   2. **Done** (2026-11-28): `tools/usmle-facts.md` now says what each system covers, under "What each system covers", in the project's own words from the USMLE Content Outline (2026), with rules for borderline topics. `check --all`, `build --verify` and the 61 unit tests pass.
      - By those rules, 9 questions whose system the checkers had questioned belonged in another one, and they were moved during batch 4 (see item 1). The rest of the bank wasn't compared. The list is in `plans/system-review.md` (not committed). Don't give that file to checker agents.
-  3. **Not doing** (decided 2026-12-04): batches 5 to 10. The bank stays at 147 questions from batches 1 to 4.
+  3. **Batch 5** (restarted 2026-12-06): when the writer finishes, run the format check, then the two AI checks, in a fresh session. Check the usage limits with the owner before each later batch.
   4. **Publish**, only with the owner's explicit go-ahead in that session. The owner gave it on 2026-12-04 for: committing, creating the public repository, pushing it as `main`, turning on Pages from `docs/`, creating the label and pushing the README address.
      - **Done** (2026-12-05): the owner chose the GitHub account MrKashiwagi, whose name is now in `LICENSE`, and the repository name `usmle-step1-practice`. There's no contact address, so people without GitHub can only use "Copy report".
      - **Done** (2026-12-05): commits in this repository show the name MrKashiwagi and GitHub's private noreply address, set in the repository's own git config. The first commit was changed to match before anything was pushed.

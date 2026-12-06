@@ -34,12 +34,12 @@
   QS.forEach(function (q) { QBY[q.id] = q; });
 
   var MODES = {
-    timed: { name: "Timed exam", note: "90 seconds a question, like the real exam. Results at the end.", tag: "Timed", timed: true, study: false },
-    study: { name: "Study mode", note: "No clock. Check each answer as you go and read why.", tag: "Study mode", timed: false, study: true }
+    timed: { name: "Timed exam", note: "90 seconds a question. Results at the end.", tag: "Timed", timed: true, study: false },
+    study: { name: "Study mode", note: "No clock. Check each answer as you go.", tag: "Study mode", timed: false, study: true }
   };
   var TYPES = {
-    random: { name: "Random", note: "A fresh mix with each topic's official share.", label: "Random" },
-    weak: { name: "Focus on my weak topics", note: "More questions from topics where you score under 70%.", label: "Weak topics" }
+    random: { name: "Random", note: "Each topic gets its official share.", label: "Random" },
+    weak: { name: "Focus on my weak topics", note: "More from topics where you score under 70%.", label: "Weak topics" }
   };
 
   /* ---------- helpers ---------- */
@@ -82,6 +82,28 @@
     left: '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     right: '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   };
+  ICON.check = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor" opacity="0.18"/><path d="m7 12.5 3.4 3.4L17.2 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  ICON.cross = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor" opacity="0.18"/><path d="m8.2 8.2 7.6 7.6M15.8 8.2l-7.6 7.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+
+  /* One line drawing per topic, on a 24 by 24 grid */
+  var TOPIC_ART = {
+    hdev: '<circle cx="12" cy="12" r="9.4"/><circle cx="9" cy="9.2" r="3.1"/><circle cx="15.2" cy="9.4" r="3.1"/><circle cx="8.8" cy="15.2" r="3.1"/><circle cx="15" cy="15.4" r="3.1"/>',
+    blood: '<path d="M12 3c3.6 4.2 6.2 7.6 6.2 11a6.2 6.2 0 0 1-12.4 0c0-3.4 2.6-6.8 6.2-11z"/><path d="M9 14.2a3 3 0 0 0 2.6 2.9"/>',
+    neuro: '<circle cx="9" cy="9" r="3.2"/><path d="M9 5.8V2.6M5.8 9H2.6M6.7 6.7 4.2 4.2M11.4 6.7l2.4-2.4M6.7 11.4l-2.4 2.4M11.3 11.3l6.9 6.9M18.2 18.2l3.4-.6M18.2 18.2l-.6 3.4"/>',
+    msk: '<path transform="rotate(-45 12 12)" d="M7 10.4h10a2.6 2.6 0 1 1 3 1.6 2.6 2.6 0 1 1-3 1.6H7a2.6 2.6 0 1 1-3-1.6 2.6 2.6 0 1 1 3-1.6z"/>',
+    cardio: '<path d="M12 20.6S3.4 15.6 3.4 9.4A4.7 4.7 0 0 1 12 6.7a4.7 4.7 0 0 1 8.6 2.7c0 6.2-8.6 11.2-8.6 11.2z"/><path d="M7 12h2.3l1.4-2.9 2.2 4.9 1.3-2H17"/>',
+    resp: '<path d="M12 3v6.6M12 9.6l-2.6 2.2M12 9.6l2.6 2.2"/><path d="M8.6 6.9c-3 .9-5.6 5.4-5.6 9.7 0 2.7 1 3.8 2.9 3.4 2.2-.4 3.6-1.4 3.6-3.7V7.8c0-.8-.3-1.1-.9-.9zM15.4 6.9c3 .9 5.6 5.4 5.6 9.7 0 2.7-1 3.8-2.9 3.4-2.2-.4-3.6-1.4-3.6-3.7V7.8c0-.8.3-1.1.9-.9z"/>',
+    gi: '<path d="M8.6 3v5c0 3-1.1 4.8-5.2 5.3M12 3v2.5c1-1.1 2.2-1.7 3.6-1.7 3.1 0 5 2.8 5 6.8 0 6.1-4.1 10.2-9.9 10.2-2.9 0-4.9-.9-7.3-2.9"/>',
+    repro: '<circle cx="10.6" cy="12.2" r="4.8"/><path d="m14.1 8.7 5.4-5.4M15.4 3.2h4.2v4.2M10.6 17v5M8.2 19.6H13"/>',
+    multi: '<circle cx="12" cy="5.2" r="2.7"/><circle cx="5.2" cy="17.6" r="2.7"/><circle cx="18.8" cy="17.6" r="2.7"/><path d="m10.7 7.6-4.2 7.6M13.3 7.6l4.2 7.6M7.9 17.6h8.2"/>',
+    biostat: '<path d="M3.6 3.6v16.8h16.8M8.4 16.4v-3.8M12.6 16.4V8.2M16.8 16.4v-6"/>',
+    social: '<path d="M5.6 3.8h8.6a2.6 2.6 0 0 1 2.6 2.6v3.8a2.6 2.6 0 0 1-2.6 2.6H9.4L5.6 16v-3.2A2.6 2.6 0 0 1 3 10.2V6.4a2.6 2.6 0 0 1 2.6-2.6z"/><path d="M19.6 9.2A2.6 2.6 0 0 1 21 11.5V15a2.6 2.6 0 0 1-2.2 2.6v3l-3.6-2.9h-3.4"/>'
+  };
+  function topicIcon(k) {
+    return '<svg class="tico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
+      (TOPIC_ART[k] || '<circle cx="12" cy="12" r="8"/>') + "</svg>";
+  }
+  var SLIDE = '<img class="field" src="cells.svg" alt="" width="400" height="400">';
 
   /* ---------- saved progress ---------- */
   function blank() {
@@ -438,26 +460,24 @@
     }
     return out.length ? '<ul class="fineprint">' + out.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" : "";
   }
-  function previewPanel() {
-    var p = plan(ui.type, ui.size);
+  function previewPanel(p) {
     var recent = ui.type === "weak" ? SEL.recentScores(answerLog(), KEYS) : null;
     var rows = KEYS.map(function (k) {
-      var s = SYS[k], n = p.counts[k], weak = p.weak.indexOf(k) >= 0, line = "";
-      if (recent) {
-        var r = recent[k];
-        line = r.answered
-          ? '<span class="dom-barline"><span class="bar" aria-hidden="true"><span data-w="' + pct(r.right, r.answered) + '"></span></span>' +
-            '<span class="dom-prev">' + pct(r.right, r.answered) + "% (" + r.right + "/" + r.answered + ")</span></span>"
-          : '<span class="dom-barline"><span class="hint">no answers yet</span></span>';
+      var n = p.counts[k], weak = p.weak.indexOf(k) >= 0, sub, r = recent && recent[k];
+      if (!recent) sub = '<span class="t-sub dots" aria-hidden="true">' + new Array(n + 1).join("<i></i>") + "</span>";
+      else if (!r.answered) sub = '<span class="t-sub">no answers yet</span>';
+      else {
+        sub = '<span class="t-sub"><span class="bar" aria-hidden="true"><span data-w="' + pct(r.right, r.answered) + '"></span></span>' +
+          pct(r.right, r.answered) + "% (" + r.right + "/" + r.answered + ")</span>";
       }
-      return '<li class="dom-row' + (weak ? " weak" : "") + '"><span class="dom-num">' + s.num + "</span>" +
-        '<span class="dom-name">' + esc(s.name) + (weak ? ' <span class="chip weak">Weak</span>' : "") + "</span>" + line +
-        '<span class="dom-count"><b>' + n + "</b><small>" + (n === 1 ? "question" : "questions") + "</small></span></li>";
+      return '<li class="topic' + (weak ? " weak" : "") + '" title="' + esc(SYS[k].name) + '">' + topicIcon(k) +
+        '<span class="t-name">' + esc(shortName(k)) + (weak ? ' <span class="chip weak">Weak</span>' : "") + "</span>" + sub +
+        '<span class="t-n">' + n + '<span class="sr-only"> ' + (n === 1 ? "question" : "questions") + "</span></span></li>";
     }).join("");
     return '<section class="panel" aria-labelledby="dom-h">' +
       '<div class="sec-head"><h2 class="sec-title" id="dom-h">Where the questions go</h2><span class="hint">' +
       (recent ? "recent score → questions" : "questions per topic") + "</span></div>" +
-      '<ol class="dom-list">' + rows + "</ol>" +
+      '<ol class="topics">' + rows + "</ol>" +
       (recent ? '<p class="note">Recent scores use each topic\'s last ' + SEL.RECENT + " answers.</p>" : "") +
       planNotes(p, ui.size) + "</section>";
   }
@@ -473,11 +493,14 @@
     }).join("");
     if (sizes()[0] < SIZES[0]) lengths = choice("size", String(QS.length), true, QS.length + " questions", "Every question in the bank.");
     var modes = Object.keys(MODES).map(function (k) { return choice("mode", k, ui.mode === k, MODES[k].name, MODES[k].note); }).join("");
-    return '<fieldset class="choices"><legend>What kind of exam?</legend>' + types + "</fieldset>" +
+    var p = plan(ui.type, ui.size);
+    return '<section class="panel builder" aria-label="Build your exam"><div class="groups">' +
+      '<fieldset class="choices"><legend>What kind of exam?</legend>' + types + "</fieldset>" +
       '<fieldset class="choices"><legend>How long?</legend>' + lengths + "</fieldset>" +
-      '<fieldset class="choices"><legend>How do you want to take it?</legend>' + modes + "</fieldset>" +
-      previewPanel() +
-      '<div class="start-actions"><button class="btn primary" type="button" data-act="start">Start exam ' + ICON.right + "</button></div>";
+      '<fieldset class="choices"><legend>How do you want to take it?</legend>' + modes + "</fieldset></div>" +
+      '<div class="start-bar"><p class="sum"><b>' + plural(p.size, "question", "questions") + "</b> " +
+      (MODES[ui.mode].timed ? p.size * SECONDS_PER_QUESTION / 60 + " minutes" : "no clock") + " · " + esc(TYPES[ui.type].label.toLowerCase()) + "</p>" +
+      '<button class="btn primary big" type="button" data-act="start">Start exam ' + ICON.right + "</button></div></section>" + previewPanel(p);
   }
   function resumePanel() {
     var e = ex(), t = tally();
@@ -487,18 +510,21 @@
         '<button type="button" class="btn" data-act="cancel">Keep it</button><button type="button" class="btn danger" data-act="discard-now">Discard exam</button></div></div>'
       : '<div class="row-actions"><button type="button" class="btn primary" data-act="resume">Resume exam ' + ICON.right + "</button>" +
         '<button type="button" class="btn" data-act="ask-discard">Discard it</button></div>';
-    return '<section class="panel" aria-labelledby="resume-h"><h2 class="sec-title" id="resume-h">You have an exam in progress</h2>' +
+    return '<section class="panel resume" aria-labelledby="resume-h"><h2 class="sec-title" id="resume-h">You have an exam in progress</h2>' +
       '<p class="note">' + esc(TYPES[e.type].label) + " · " + esc(MODES[e.mode].name) + " · question " + (e.idx + 1) + " of " + total() +
       " · " + t.answered + " answered" + timeLeft + ".</p>" + confirm + "</section>";
   }
   function progressPanel() {
-    var exams = STORE.history.length, answers = answerLog().length;
+    var exams = STORE.history.length, answers = answerLog().length, first = firstAttempts();
+    var seen = KEYS.reduce(function (n, k) { return n + first[k].t; }, 0);
     var confirm = ui.confirm === "clear"
       ? '<div class="confirm danger"><p><b>Delete all your progress?</b> Your exam history and topic scores will be gone from this browser. Export a copy first if you might want it.</p>' +
         '<div class="row-actions"><button type="button" class="btn" data-act="cancel">Keep it</button><button type="button" class="btn danger" data-act="clear-now">Delete progress</button></div></div>'
       : "";
     return '<section class="panel" aria-labelledby="prog-h"><div class="sec-head"><h2 class="sec-title" id="prog-h">Your progress</h2>' +
       '<span class="hint">' + plural(exams, "exam", "exams") + " · " + plural(answers, "answer", "answers") + "</span></div>" +
+      (seen ? '<div class="seen"><span class="bar" aria-hidden="true"><span data-w="' + pct(seen, QS.length) + '"></span></span><span>' +
+        seen + " of " + QS.length + " questions seen</span></div>" : "") +
       '<p class="note">Your progress stays in this browser and is never sent anywhere. Export it to keep a copy or to move it to another browser, then import it there. Some browsers clear saved data from sites you haven\'t visited for a while.</p>' +
       '<div class="row-actions"><button type="button" class="btn small" data-act="export">Export progress</button>' +
       '<label class="btn small" for="import-file">Import progress</label><input type="file" id="import-file" accept=".json,application/json" hidden>' +
@@ -520,20 +546,30 @@
   }
   function viewStart() {
     var e = ex(), lastRec = e && e.phase === "done" ? recordFor(e.id) : null;
-    return '<div class="screen"><main class="wrap"><header>' +
-      '<p class="eyebrow">Free practice · USMLE Step 1</p>' +
+    var fact = function (text) { return "<li>" + ICON.check + text + "</li>"; };
+    return '<div class="screen"><main class="wrap wide"><header class="hero">' + SLIDE + '<div class="hero-text">' +
+      '<p class="eyebrow">Free practice for USMLE Step 1</p>' +
       '<h1 class="title">Step 1 practice exams</h1>' +
-      '<p class="lead">Each exam is built for you from <b>' + QS.length + " reviewed questions</b>. Afterwards you'll see how you rank on all 11 topics, and you can take a new random exam or one weighted toward your weak topics.</p>" +
-      "</header>" + noticesHtml() +
-      (e && e.phase === "exam" ? resumePanel() : chooser()) +
+      '<p class="lead">Each exam is built for you from <b>' + QS.length + " reviewed questions</b>. Then you see how you rank on all " +
+      KEYS.length + " topics, so you know what to study next.</p>" +
+      '<ul class="facts">' + fact("No sign-up") + fact("No ads") + fact("No tracking") + "</ul></div></header>" + noticesHtml() +
       (lastRec ? '<p class="note"><button type="button" class="linkish" data-act="to-results">See your last results</button> (' +
         pct(lastRec.c, lastRec.t) + "% on " + esc(fmtDate(lastRec.at)) + ")</p>" : "") +
-      progressPanel() + aboutPanel() + footer() + "</main></div>";
+      (e && e.phase === "exam" ? resumePanel() : chooser()) +
+      '<div class="cols">' + progressPanel() + aboutPanel() + "</div>" + footer() + "</main></div>";
   }
 
+  /* One tick per question: answered, flagged, and in study mode right or wrong */
+  function ticks() {
+    var e = ex(), study = MODES[e.mode].study;
+    return '<div class="ticks" aria-hidden="true">' + e.qids.map(function (id, i) {
+      var q = QBY[id], cls = e.flag[id] ? "flg" : study && e.checked[id] ? (correct(q) ? "good" : "miss") : answered(q) ? "on" : "";
+      return '<i class="' + cls + (i === e.idx ? " cur" : "") + '"></i>';
+    }).join("") + "</div>";
+  }
   function viewExam() {
     var e = ex(), q = examQ(e.idx), n = total(), mode = MODES[e.mode];
-    var mine = picked(q), checked = mode.study && !!e.checked[q.id], t = tally(), flagged = !!e.flag[q.id];
+    var mine = picked(q), checked = mode.study && !!e.checked[q.id], flagged = !!e.flag[q.id];
     var opts = e.perm[q.id].map(function (orig, pos) {
       var on = mine === orig, cls = "opt" + (on ? " on" : "");
       if (checked) cls = orig === q.a[0] ? "opt right" : on ? "opt wrong" : "opt";
@@ -553,7 +589,7 @@
     if (checked) {
       var ok = correct(q);
       feedback = '<section class="feedback ' + (ok ? "is-ok" : "is-bad") + '" aria-live="polite"><p class="fb-head">' +
-        (ok ? "Correct" : "Not quite. The answer is " + LETTERS[e.perm[q.id].indexOf(q.a[0])] + ".") + "</p>" +
+        (ok ? ICON.check + "Correct" : ICON.cross + "Not quite. The answer is " + LETTERS[e.perm[q.id].indexOf(q.a[0])] + ".") + "</p>" +
         '<p class="fb-x">' + esc(q.x) + "</p>" +
         '<p class="obj">' + esc(q.obj) + " · " + esc(SYS[q.d].name) + "</p>" + reportRow(q) + "</section>";
     }
@@ -564,12 +600,12 @@
     return '<div class="screen"><header class="topbar"><div class="topbar-in">' +
       '<div class="qpos" aria-label="Question ' + (e.idx + 1) + " of " + n + '"><b>' + (e.idx + 1) + "</b><span>/ " + n + "</span></div>" + right +
       '<button type="button" class="btn small" data-act="overview" aria-haspopup="dialog">' + ICON.grid + "Questions</button>" +
-      '</div><div class="progress" aria-hidden="true"><span data-w="' + (t.answered / n * 100).toFixed(1) + '"></span></div></header>' +
+      "</div>" + ticks() + "</header>" +
       '<main class="wrap"><h1 class="sr-only">Step 1 practice exam</h1>' +
-      '<div class="q-meta"><span></span>' +
+      '<section class="q-card"><div class="q-meta"><span class="q-no">Question ' + (e.idx + 1) + "</span>" +
       '<button type="button" class="flag' + (flagged ? " on" : "") + '" data-act="flag" aria-pressed="' + flagged + '">' + ICON.flag +
       (flagged ? "Flagged" : "Flag for review") + "</button></div>" +
-      '<h2 class="q-text" id="q-text" tabindex="-1">' + esc(q.q) + "</h2>" +
+      '<h2 class="q-text" id="q-text" tabindex="-1">' + esc(q.q) + "</h2></section>" +
       '<div class="opts" role="radiogroup" aria-labelledby="q-text">' + opts + "</div>" + feedback +
       (checked ? "" : reportRow(q)) +
       '</main><nav class="dock" aria-label="Question navigation"><div class="dock-in">' +
@@ -619,8 +655,8 @@
     var r = 52, C = 2 * Math.PI * r, frac = Math.max(0, Math.min(1, p / 100));
     return '<svg class="dial" viewBox="0 0 120 120" role="img" aria-label="' + Math.round(p) + ' percent correct">' +
       '<circle class="track" cx="60" cy="60" r="' + r + '" stroke-width="12"/>' +
-      '<circle class="arc" cx="60" cy="60" r="' + r + '" stroke-width="12" stroke-dasharray="' + (C * frac).toFixed(2) + " " + C.toFixed(2) +
-      '" transform="rotate(-90 60 60)"/><text class="pct" x="60" y="70" text-anchor="middle">' + Math.round(p) + "%</text></svg>";
+      (frac ? '<circle class="arc" cx="60" cy="60" r="' + r + '" stroke-width="12" stroke-dasharray="' + (C * frac).toFixed(2) + " " + C.toFixed(2) +
+        '" transform="rotate(-90 60 60)"/>' : "") + '<text class="pct" x="60" y="71" text-anchor="middle">' + Math.round(p) + "%</text></svg>";
   }
   function rankingPanel(e) {
     var first = firstAttempts(), mine = {};
@@ -642,13 +678,13 @@
       var s = SYS[r.k], weak = r.p !== null && r.p < WEAK;
       var allP = r.p === null ? 0 : r.p * 100;
       var cur = r.cur.t ? r.cur.c + "/" + r.cur.t + " (" + pct(r.cur.c, r.cur.t) + "%)" : "none";
-      return '<li class="rank-row' + (weak ? " weak" : "") + '"><div class="rank-top"><span class="rank-n">' + (n + 1) + "</span>" +
-        '<span class="rank-name">' + esc(s.name) + (weak ? ' <span class="chip weak">Weak</span>' : "") + "</span>" +
+      return '<li class="rank-row' + (weak ? " weak" : "") + '">' + topicIcon(r.k) + '<div class="rank-main"><div class="rank-top">' +
+        '<span class="rank-name">' + (n + 1) + ". " + esc(s.name) + (weak ? ' <span class="chip weak">Weak</span>' : "") + "</span>" +
         (r.p === null ? '<span class="rank-pct none">no answers yet</span>' : '<span class="rank-pct">' + Math.round(allP) + "%</span>") + "</div>" +
         '<div class="rank-bar" aria-hidden="true"><span class="fill" data-w="' + allP.toFixed(1) + '"></span><span class="line70"></span>' +
         (r.cur.t ? '<span class="mark" data-l="' + pctExact(r.cur.c, r.cur.t).toFixed(1) + '"></span>' : "") + "</div>" +
         '<p class="rank-sub"><span>This exam: ' + cur + "</span><span>All exams: " + r.all.c + "/" + r.all.t +
-        (r.all.t === 1 ? " answer" : " answers") + "</span></p></li>";
+        (r.all.t === 1 ? " answer" : " answers") + "</span></p></div></li>";
     }).join("");
     return '<section class="panel" aria-labelledby="rank-h"><div class="sec-head"><h2 class="sec-title" id="rank-h">Your topics, weakest first</h2>' +
       '<span class="hint">first attempts only</span></div><ol class="rank-list">' + html + "</ol>" +
@@ -689,18 +725,19 @@
       weakSub = KEYS.slice().sort(function (a, b) { return (weakPlan.counts[b] - weakPlan.counts[a]) || (KEYS.indexOf(a) - KEYS.indexOf(b)); })
         .slice(0, 3).map(function (k) { return shortName(k) + " " + weakPlan.counts[k]; }).join(" · ") + " …";
     }
-    return '<div class="screen"><main class="wrap"><header><p class="eyebrow">' + esc(TYPES[e.type].label) + " exam · Results</p>" +
-      '<div class="score-row">' + dial(thisP) + '<div class="score-meta"><p class="score-big"><b>' + c + "</b><span>/ " + t + " correct</span></p>" +
+    return '<div class="screen"><main class="wrap wide"><header class="hero results">' + SLIDE + '<div class="hero-text"><p class="eyebrow">' +
+      esc(TYPES[e.type].label) + " exam results</p>" +
+      '<div class="score-row">' + dial(thisP) + '<div class="score-meta"><h1 class="score-big"><b>' + c + "</b> of " + t + " correct</h1>" +
       (prev ? '<p class="vs">Last ' + esc(TYPES[rec.type].label.toLowerCase()) + " exam: " + pct(prev.c, prev.t) + "% " + deltaChip(thisP - pctExact(prev.c, prev.t)) + "</p>" : "") +
       '<p class="meta">' + esc(MODES[e.mode].name) + " · " + fmtSpent(e.elapsed) + " used" + (e.timeUp ? " · time ran out" : "") + "</p>" +
-      "</div></div></header>" + noticesHtml() +
+      "</div></div></div></header>" + noticesHtml() +
       '<div class="row-actions">' +
       '<button type="button" class="btn primary" data-act="review" data-f="' + (missed ? "wrong" : "all") + '">Review answers' + (missed ? " (" + missed + " missed)" : "") + "</button>" +
       '<button type="button" class="btn" data-act="new" data-type="random">New random exam</button>' +
-      (weakPlan ? '<button type="button" class="btn stack" data-act="new" data-type="weak">Exam on my weak topics<span class="sub">' + esc(weakSub) + "</span></button>" : "") +
-      "</div>" + rankingPanel(e) + historyPanel(e) +
+      (weakPlan ? '<button type="button" class="btn two" data-act="new" data-type="weak">Exam on my weak topics<span class="sub">' + esc(weakSub) + "</span></button>" : "") +
+      '</div><div class="cols rank">' + rankingPanel(e) + '<div class="stack">' + historyPanel(e) +
       '<section class="panel" aria-labelledby="grid-h"><div class="sec-head"><h2 class="sec-title" id="grid-h">Every question</h2><span class="hint">tap one to review it</span></div>' +
-      qgrid("results") + '<p class="legend"><span><i class="lg good"></i>correct</span><span><i class="lg miss"></i>missed</span><span><i class="lg"></i>unanswered</span><span><i class="lg flg"></i>flagged</span></p></section>' +
+      qgrid("results") + '<p class="legend"><span><i class="lg good"></i>correct</span><span><i class="lg miss"></i>missed</span><span><i class="lg"></i>unanswered</span><span><i class="lg flg"></i>flagged</span></p></section></div></div>' +
       '<p class="note">The real Step 1 is scored pass or fail. Use your topic scores to decide what to study next, not as a pass prediction.</p>' +
       '<div><button type="button" class="linkish" data-act="home">Back to the start page</button></div>' + footer() + "</main></div>";
   }
@@ -746,6 +783,7 @@
   }
 
   /* ---------- render ---------- */
+  var opened = false;
   function render(toTop) {
     var e = ex();
     if ((ui.view === "exam" && !(e && e.phase === "exam")) || ((ui.view === "results" || ui.view === "review") && !(e && e.phase === "done"))) {
@@ -753,6 +791,8 @@
     }
     var html = ui.view === "exam" ? viewExam() : ui.view === "results" ? viewResults() : ui.view === "review" ? viewReview() : viewStart();
     if (ui.view === "exam" && ui.sheet) html += viewSheet();
+    app.className = toTop || !opened ? "enter" : "";  // plays the opening animations once, not on every small update
+    opened = true;
     app.innerHTML = html;
     var sized = app.querySelectorAll("[data-w]");
     for (var i = 0; i < sized.length; i++) sized[i].style.width = sized[i].getAttribute("data-w") + "%";

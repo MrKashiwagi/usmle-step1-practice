@@ -26,9 +26,9 @@ Use the **Report a problem** link under the question, or open an issue with the 
 
 To remove a question, delete it from its batch file and add its id to `bank/retired.json`. Ids are never reused.
 
-## How the questions were added
+## How questions are added
 
-The bank ended at batch 4, with 147 questions, and no more batches are planned. Each batch of about 40 went through the steps in `CLAUDE.md` under "Making a batch". In short:
+The bank has 147 questions from 4 batches, and more batches are being written. Each batch of about 40 goes through the steps in `CLAUDE.md` under "Making a batch". In short:
 
 1. `python tools/bank_tool.py plan` works out how many questions each topic needs and saves a plan.
 2. The usmle-writer agent writes the batch from the plan.
@@ -37,7 +37,7 @@ The bank ended at batch 4, with 147 questions, and no more batches are planned. 
 5. Failing questions are rewritten and checked again. The batch becomes `checked` only when both checks pass every question.
 6. `python tools/bank_tool.py build` adds the checked batch to the site.
 
-A batch of 40 took about 2 hours of agent running time and 2 to 3 million tokens.
+A batch of 40 takes about 2 hours of agent running time and 2 to 3 million tokens.
 
 Every question follows the rules in `tools/usmle-facts.md`. `tools/writing-checklist.md` lists the mistakes the reviewers have caught. Add each new kind of mistake to it. Questions must be original: never copy or closely paraphrase real exam items or questions from commercial question banks.
 
