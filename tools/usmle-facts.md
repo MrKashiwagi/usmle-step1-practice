@@ -15,7 +15,7 @@ These facts come from USMLE's official pages. They were checked on 2026-11-24. U
 ## How this project uses them
 
 - Practice exams have 20 or 40 questions, at the real pace of 90 seconds per question (30 or 60 minutes).
-- The bank was planned for 400 questions, spread by the system weights below with at least 20 per system, and `bank_tool.py plan` still aims for that. It ended at batch 4, with 147 questions.
+- The bank is planned for 400 questions, spread by the system weights below with at least 20 per system. `bank_tool.py plan` works toward that, and `bank_tool.py stats` shows how many are done.
 
 ## Systems
 
