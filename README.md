@@ -38,6 +38,8 @@ No physician or educator has reviewed the questions. In the first pilot, on 40 q
 
 Every question has a **Report a problem** link. It opens a GitHub issue form with the question's id filled in. If you don't have a GitHub account, **Copy report** copies the details so you can send them another way.
 
+To give feedback on the whole exam, use the [feedback form](https://docs.google.com/forms/d/e/1FAIpQLSfRsXDN96vJXy42zhOAYjrJ5Y39S5VD6It6qfkK7FFRAMO-Qg/viewform) (Google Forms, no name or email asked).
+
 Fixes go through the same two checks. When a question is corrected or removed, your earlier answers to it stop counting toward your topic scores, and the site tells you.
 
 ## Privacy

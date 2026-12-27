@@ -373,6 +373,17 @@
     toastTimer = setTimeout(function () { el.hidden = true; }, ms || 3200);
   }
 
+  /* ---------- feedback form ---------- */
+  var FEEDBACK_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfRsXDN96vJXy42zhOAYjrJ5Y39S5VD6It6qfkK7FFRAMO-Qg/viewform";
+  function feedbackLink(text, cls) {
+    return '<a' + (cls ? ' class="' + cls + '"' : "") + ' href="' + esc(FEEDBACK_URL) + '" target="_blank" rel="noopener noreferrer">' + text + "</a>";
+  }
+  function feedbackPanel() {
+    return '<section class="panel" aria-labelledby="fb-h"><h2 class="sec-title" id="fb-h">How realistic was this exam?</h2>' +
+      '<p class="note">If you\'re a medical student, your feedback helps make these questions better. The form takes about 5 minutes and doesn\'t ask for your name or email. It opens in Google Forms, and this page doesn\'t send it your answers or scores.</p>' +
+      '<div class="row-actions">' + feedbackLink("Give feedback", "btn") + "</div></section>";
+  }
+
   /* ---------- reporting a problem ---------- */
   function repoName() {
     if (REPO) return REPO;
@@ -542,7 +553,8 @@
   }
   function footer() {
     return '<footer class="footer"><p>Not affiliated with or endorsed by the USMLE program, the NBME or the FSMB. USMLE is a registered trademark of the Federation of State Medical Boards (FSMB) and the National Board of Medical Examiners (NBME).</p>' +
-      "<p>The questions are written and checked by AI, may contain errors, and are for education only, not medical advice.</p></footer>";
+      "<p>The questions are written and checked by AI, may contain errors, and are for education only, not medical advice.</p>" +
+      "<p>" + feedbackLink("Give feedback on this site") + " (opens Google Forms)</p></footer>";
   }
   function viewStart() {
     var e = ex(), lastRec = e && e.phase === "done" ? recordFor(e.id) : null;
@@ -737,7 +749,7 @@
       (weakPlan ? '<button type="button" class="btn two" data-act="new" data-type="weak">Exam on my weak topics<span class="sub">' + esc(weakSub) + "</span></button>" : "") +
       '</div><div class="cols rank">' + rankingPanel(e) + '<div class="stack">' + historyPanel(e) +
       '<section class="panel" aria-labelledby="grid-h"><div class="sec-head"><h2 class="sec-title" id="grid-h">Every question</h2><span class="hint">tap one to review it</span></div>' +
-      qgrid("results") + '<p class="legend"><span><i class="lg good"></i>correct</span><span><i class="lg miss"></i>missed</span><span><i class="lg"></i>unanswered</span><span><i class="lg flg"></i>flagged</span></p></section></div></div>' +
+      qgrid("results") + '<p class="legend"><span><i class="lg good"></i>correct</span><span><i class="lg miss"></i>missed</span><span><i class="lg"></i>unanswered</span><span><i class="lg flg"></i>flagged</span></p></section></div></div>' + feedbackPanel() +
       '<p class="note">The real Step 1 is scored pass or fail. Use your topic scores to decide what to study next, not as a pass prediction.</p>' +
       '<div><button type="button" class="linkish" data-act="home">Back to the start page</button></div>' + footer() + "</main></div>";
   }

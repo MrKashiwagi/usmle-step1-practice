@@ -101,6 +101,7 @@ It's adapted from a single-file exam page that has start, question, results and 
   - Buttons: **New random exam**, **Exam on my weak topics** (with its per-system counts) and **Review answers**.
 - **Report a problem:** each question has a link that opens a prefilled GitHub issue with the id and rev, plus a "Copy report" button.
   - The repository is worked out from the GitHub Pages address (`owner.github.io/repo`), or set with `REPO` at the top of `app.js`. Without one, only "Copy report" shows.
+- **Feedback form:** the results page and the footer link to a Google Form (`FEEDBACK_URL` in `app.js`). It's a plain link, so the page itself still makes no third-party requests.
 - **Progress:**
   - One localStorage key, with a version number and a `migrate()` step.
   - History stores id, rev, system and whether the answer was right.
