@@ -28,7 +28,7 @@ To remove a question, delete it from its batch file and add its id to `bank/reti
 
 ## How questions are added
 
-The bank has 186 questions from 5 batches, and more batches are being written. Each batch of about 40 goes through the steps in `CLAUDE.md` under "Making a batch". In short:
+The bank has 375 questions from 10 batches. Each batch of about 40 goes through the steps in `CLAUDE.md` under "Making a batch". In short:
 
 1. `python tools/bank_tool.py plan` works out how many questions each topic needs and saves a plan.
 2. The usmle-writer agent writes the batch from the plan.

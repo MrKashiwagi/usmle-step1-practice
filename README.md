@@ -14,7 +14,7 @@ Free practice exams for USMLE Step 1 that adapt to you. Each exam is built from 
 2. **See where you stand.** After each exam, the 11 topics are ranked from weakest to strongest, with your score on this exam and over all your exams.
 3. **Keep going.** Start a new random exam, or one on your weak topics. Before you start, you see how many questions each topic will get.
 
-The bank has 186 questions, so by about your fifth exam of 40, or your seventh of 20, some questions will be repeats, the ones you missed first.
+The bank has 375 questions, so by about your ninth random exam of 40, or your fifteenth of 20, some questions will be repeats, the ones you missed first.
 
 How exams are built:
 
